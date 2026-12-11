@@ -8,6 +8,14 @@ import "./BrilhanteFolclore.css";
 
 const A = "/assets/brilhante";
 
+// APK de teste hospedado como Release deste repositório (o do jogo é privado).
+const APK = {
+  version: "3.6.0",
+  size: "51 MB",
+  url: "https://github.com/SamirRodrigues/samirrodrigues.github.io/releases/download/brilhante-folclore-v3.6.0/BrilhanteFolclore-3.6.0.apk",
+  sha256: "42d222c29bf7680b37422556933c556e2b01b6d4f7df49ffd2b6c18dbd42701b",
+};
+
 const steps = [
   {
     icon: "icon-move",
@@ -113,17 +121,18 @@ const BrilhanteFolclore = () => {
             Ceará-Mirim.
           </p>
           <div className="bf-hero-actions">
-            <div className="bf-soon" role="note">
+            <a className="bf-soon bf-download" href={APK.url} download>
               <Img name="plank-yellow" w="480" h="170" className="bf-soon-bg" />
-              <span>Download em breve</span>
-            </div>
+              <span>Baixar APK</span>
+            </a>
             <a className="bf-sign" href="#lendas">
               <Img name="sign-red" w="600" h="264" className="bf-sign-bg" />
               <span>Ver as lendas</span>
             </a>
           </div>
           <p className="bf-hero-note">
-            Versão de teste, só para Android (tablet em retrato).
+            Versão de teste {APK.version}, só para Android de 64 bits (tablet
+            em retrato). APK de {APK.size}.
           </p>
         </div>
       </section>
@@ -290,27 +299,31 @@ const BrilhanteFolclore = () => {
         <div className="bf-wrap bf-closing-inner">
           <Img name="hat" w="700" h="343" className="bf-closing-hat" />
           <h2 id="bf-closing" className="bf-heading">
-            Em breve no seu tablet
+            Jogue no seu tablet
           </h2>
           <p className="bf-lead">
-            O download ainda não está disponível. Quando estiver, o aviso sai
-            primeiro nas redes do estúdio.
+            Baixe o APK da versão de teste {APK.version} e abra o arquivo no
+            tablet. Se o Android pedir, permita instalar apps desta fonte.
           </p>
-          <a
-            className="bf-sign"
-            href="https://instagram.com/baladeirastudio"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a className="bf-sign" href={APK.url} download>
             <Img name="sign-red" w="600" h="264" className="bf-sign-bg" />
-            <span>
-              Siga{" "}
-              <span className="bf-nowrap">
-                @baladeirastudio
-                <ExternalMark />
-              </span>
-            </span>
+            <span>Baixar APK</span>
           </a>
+          <p className="bf-hash">
+            SHA-256: <code>{APK.sha256}</code>
+          </p>
+          <p className="bf-lead">
+            Novidades saem primeiro nas redes do estúdio:{" "}
+            <a
+              className="bf-inline-link"
+              href="https://instagram.com/baladeirastudio"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              @baladeirastudio
+              <ExternalMark />
+            </a>
+          </p>
         </div>
       </section>
     </div>

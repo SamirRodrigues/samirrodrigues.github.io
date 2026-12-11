@@ -22,12 +22,12 @@ export const games = [
     name: "Brilhante Folclore",
     summary:
       "Chapéu de couro na cabeça e espingarda na mão: Jesuíno Brilhante enfrenta as lendas do Rio Grande do Norte.",
-    status: "Em breve",
+    status: "Versão de teste",
     platforms: ["Android"],
     topics: ["Ação por ondas", "Folclore potiguar"],
     poster: "/assets/brilhante-poster.jpg", // 7:8 portrait
     banner: "/assets/brilhante/sky.webp",
-    stores: {}, // no public download yet
+    stores: {}, // test APK is linked from the game page (GitHub Release)
   },
   {
     slug: "linhas-do-serido",
