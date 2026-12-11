@@ -506,11 +506,22 @@
 /* acessibilidade */
 .bf-access {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
+  align-items: stretch;
+  gap: 28px;
 }
 .bf-access-card {
+  flex: 1 1 400px;
   max-width: 640px;
   padding: 28px 32px;
+}
+.bf-plans-text {
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+.bf-plans-btn {
+  margin-top: 18px;
 }
 .bf-access-card h2 {
   font-family: var(--bf-display);

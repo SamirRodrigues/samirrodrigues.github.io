@@ -64,6 +64,19 @@ const cards = [
   },
 ];
 
+// Planos de aula para o Ensino Fundamental II (PDF em public/assets/brilhante).
+const PLANS = {
+  url: `${A}/planos-de-aula-brilhante-folclore.pdf`,
+  info: "PDF, 22 páginas, 850 KB",
+  topics: [
+    "Lendas, memória e fontes orais",
+    "O Boitatá entre os povos indígenas e os jesuítas",
+    "Engenhos e a memória da escravidão em Ceará-Mirim",
+    "Jesuíno Brilhante: herói, bandido ou personagem?",
+    "Fé, festa e brincadeira: o patrimônio imaterial de Ceará-Mirim",
+  ],
+};
+
 const access = [
   "Fonte opcional mais fácil de ler",
   "Volume de música e de efeitos separados",
@@ -283,6 +296,34 @@ const BrilhanteFolclore = () => {
               Para estudantes de 11 a 17 anos, professores e curiosos de
               qualquer idade. O jogo tem combate com armas de fogo, em desenho
               cartunesco.
+            </p>
+          </div>
+          <div className="bf-paper bf-access-card">
+            <h2 id="bf-plans">Para a sala de aula</h2>
+            <p className="bf-plans-text">
+              Cinco planos de aula para o Ensino Fundamental II, com as
+              habilidades da BNCC em História, Geografia, Língua Portuguesa,
+              Arte e Ensino Religioso:
+            </p>
+            <ul>
+              {PLANS.topics.map((t) => (
+                <li key={t}>
+                  <Img name="star" w="200" h="180" className="bf-star" />
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ul>
+            <a
+              className="bf-soon bf-download bf-plans-btn"
+              href={PLANS.url}
+              download
+              aria-describedby="bf-plans-info"
+            >
+              <Img name="plank-yellow" w="480" h="170" className="bf-soon-bg" />
+              <span>Baixar os planos</span>
+            </a>
+            <p className="bf-fine" id="bf-plans-info">
+              {PLANS.info}
             </p>
           </div>
         </div>
