@@ -77,6 +77,26 @@ const PLANS = {
   ],
 };
 
+// Vídeos no Google Drive (arquivos com link aberto), mostrados pelo player do Drive.
+const videos = [
+  {
+    id: "1rdBZtViPRyNyNcnuG1UNKUaYAfBmmxmv",
+    title: "Apresentação do jogo",
+    text: "O Brilhante Folclore em menos de quatro minutos: as lendas, as fases e o jogo na sala de aula.",
+    wide: true,
+  },
+  {
+    id: "1cxcDMsdTO3-xEyCplzYA-wTqLgDHHgmV",
+    title: "Boitatá",
+    text: "Do traço à cor: a cobra de fogo do Caderno de Lendas.",
+  },
+  {
+    id: "1PKpwdGZ3PYdWI7V4bomQIR5suY0PDcv7",
+    title: "Berrador",
+    text: "Do traço à cor: a criatura do berro do Caderno de Lendas.",
+  },
+];
+
 const access = [
   "Fonte opcional mais fácil de ler",
   "Volume de música e de efeitos separados",
@@ -273,6 +293,35 @@ const BrilhanteFolclore = () => {
                     <strong>Curiosidade:</strong> {l.curiosity}
                   </p>
                 </details>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ---------- Vídeos ---------- */}
+      <section className="bf-sand bf-videos" id="videos" aria-labelledby="bf-videos-title">
+        <div className="bf-wrap">
+          <h2 id="bf-videos-title" className="bf-heading">
+            Vídeos
+          </h2>
+          <ul className="bf-video-list">
+            {videos.map((v) => (
+              <li
+                key={v.id}
+                className={`bf-video bf-paper${v.wide ? " bf-video-wide" : ""}`}
+              >
+                <div className="bf-video-frame">
+                  <iframe
+                    src={`https://drive.google.com/file/d/${v.id}/preview`}
+                    title={`Vídeo: ${v.title}`}
+                    allow="autoplay; fullscreen"
+                    allowFullScreen
+                    loading="lazy"
+                  />
+                </div>
+                <h3>{v.title}</h3>
+                <p>{v.text}</p>
               </li>
             ))}
           </ul>
