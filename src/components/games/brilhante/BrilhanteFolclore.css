@@ -655,23 +655,6 @@
   outline: 3px solid #fff;
   outline-offset: 4px;
 }
-.bf-hash {
-  margin: 20px auto 28px;
-  max-width: 100%;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--bf-cream);
-  overflow-wrap: anywhere;
-  text-shadow: 0 2px 0 rgba(66, 33, 11, 0.6);
-}
-.bf-hash code {
-  display: block;
-  margin-top: 4px;
-  font-family: ui-monospace, Menlo, Consolas, monospace;
-  color: inherit;
-  background: none;
-  word-break: break-all;
-}
 .bf-inline-link {
   color: #fff;
   font-weight: 800;

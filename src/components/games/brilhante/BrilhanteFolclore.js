@@ -14,7 +14,6 @@ const APK = {
   version: "3.6.0",
   size: "51 MB",
   url: "https://drive.usercontent.google.com/download?id=1Kben-k5q9Mr-TaDtHEp9iMAmrih8VS4w&export=download&confirm=t",
-  sha256: "42d222c29bf7680b37422556933c556e2b01b6d4f7df49ffd2b6c18dbd42701b",
 };
 
 const steps = [
@@ -304,9 +303,6 @@ const BrilhanteFolclore = () => {
             <Img name="sign-red" w="600" h="264" className="bf-sign-bg" />
             <span>Baixar APK</span>
           </a>
-          <p className="bf-hash">
-            SHA-256: <code>{APK.sha256}</code>
-          </p>
           <p className="bf-lead">
             Novidades saem primeiro nas redes do estúdio:{" "}
             <a
