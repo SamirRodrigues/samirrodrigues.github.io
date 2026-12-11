@@ -673,3 +673,66 @@
 .bf-closing .bf-sign + .bf-lead {
   margin-top: 24px;
 }
+
+/* vídeos */
+.bf-videos {
+  scroll-margin-top: 0;
+}
+.bf-video-list {
+  list-style: none;
+  padding: 0;
+  margin: 28px 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+.bf-video {
+  padding: 14px 14px 18px;
+}
+.bf-video-wide {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+.bf-video-frame {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #000;
+}
+.bf-video-wide .bf-video-frame {
+  aspect-ratio: 16 / 9;
+}
+.bf-video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.bf-video h3 {
+  font-family: var(--bf-display);
+  font-weight: 400;
+  font-size: 1.6rem;
+  margin: 14px 4px 4px;
+  color: var(--bf-wood-deep);
+}
+.bf-video p {
+  margin: 0 4px;
+  font-weight: 700;
+}
+/* desktop: os três numa linha */
+@media (min-width: 1000px) {
+  .bf-video-list {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .bf-video-wide {
+    grid-column: auto;
+  }
+}
+@media (max-width: 640px) {
+  .bf-video-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
