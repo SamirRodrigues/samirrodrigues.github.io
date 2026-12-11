@@ -230,6 +230,7 @@ const BrilhanteFolclore = () => {
                     src={l.icon}
                     alt=""
                     className="bf-legend-icon"
+                    style={{ "--legend-color": l.color }}
                     width="360"
                     height="360"
                     loading="lazy"

@@ -453,7 +453,7 @@
   height: 96px;
   flex: none;
   border-radius: 50%;
-  background: #825a45;
+  background: var(--legend-color, #825a45);
   border: 4px solid var(--bf-ink);
   object-fit: cover;
 }
