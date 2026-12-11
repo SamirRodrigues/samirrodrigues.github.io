@@ -659,3 +659,6 @@
   color: #fff;
   font-weight: 800;
 }
+.bf-closing .bf-sign + .bf-lead {
+  margin-top: 24px;
+}
