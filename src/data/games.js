@@ -27,7 +27,7 @@ export const games = [
     topics: ["Ação por ondas", "Folclore potiguar"],
     poster: "/assets/brilhante-poster.jpg", // 7:8 portrait
     banner: "/assets/brilhante/sky.webp",
-    stores: {}, // test APK is linked from the game page (GitHub Release)
+    stores: {}, // test APK is linked from the game page (Google Drive)
   },
   {
     slug: "linhas-do-serido",

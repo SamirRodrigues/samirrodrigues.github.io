@@ -8,11 +8,12 @@ import "./BrilhanteFolclore.css";
 
 const A = "/assets/brilhante";
 
-// APK de teste hospedado como Release deste repositório (o do jogo é privado).
+// APK de teste no Google Drive (arquivo público). confirm=t pula a página
+// de aviso do Drive e baixa direto. Se o arquivo voltar a ser privado, o botão quebra.
 const APK = {
   version: "3.6.0",
   size: "51 MB",
-  url: "https://github.com/SamirRodrigues/samirrodrigues.github.io/releases/download/brilhante-folclore-v3.6.0/BrilhanteFolclore-3.6.0.apk",
+  url: "https://drive.usercontent.google.com/download?id=1Kben-k5q9Mr-TaDtHEp9iMAmrih8VS4w&export=download&confirm=t",
   sha256: "42d222c29bf7680b37422556933c556e2b01b6d4f7df49ffd2b6c18dbd42701b",
 };
 
@@ -121,7 +122,7 @@ const BrilhanteFolclore = () => {
             Ceará-Mirim.
           </p>
           <div className="bf-hero-actions">
-            <a className="bf-soon bf-download" href={APK.url} download>
+            <a className="bf-soon bf-download" href={APK.url}>
               <Img name="plank-yellow" w="480" h="170" className="bf-soon-bg" />
               <span>Baixar APK</span>
             </a>
@@ -305,7 +306,7 @@ const BrilhanteFolclore = () => {
             Baixe o APK da versão de teste {APK.version} e abra o arquivo no
             tablet. Se o Android pedir, permita instalar apps desta fonte.
           </p>
-          <a className="bf-sign" href={APK.url} download>
+          <a className="bf-sign" href={APK.url}>
             <Img name="sign-red" w="600" h="264" className="bf-sign-bg" />
             <span>Baixar APK</span>
           </a>
