@@ -226,12 +226,6 @@ const BrilhanteFolclore = () => {
             Derrote as criaturas para liberar as fichas. Estas são as cinco do
             jogo.
           </p>
-          <p className="bf-review" role="note">
-            <strong>Conteúdo cultural em revisão.</strong> Estes textos ainda
-            não foram revisados por historiador ou educador. Quando uma
-            informação varia entre as fontes, a ficha diz “segundo a tradição”
-            ou “segundo relatos”.
-          </p>
           <ul className="bf-legends">
             {legends.map((l) => (
               <li key={l.id} id={`ficha-${l.id}`} className="bf-legend bf-paper">
