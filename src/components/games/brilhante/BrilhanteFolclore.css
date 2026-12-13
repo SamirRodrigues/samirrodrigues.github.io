@@ -521,7 +521,11 @@
   font-weight: 700;
 }
 .bf-plans-btn {
-  margin-top: 18px;
+  display: grid;
+  margin: 22px auto 0;
+}
+.bf-plans-info {
+  text-align: center;
 }
 .bf-access-card h2 {
   font-family: var(--bf-display);

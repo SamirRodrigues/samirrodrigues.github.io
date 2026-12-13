@@ -229,6 +229,8 @@ const BrilhanteFolclore = () => {
         </div>
       </section>
 
+      <VideoGallery />
+
       {/* ---------- Caderno de Lendas ---------- */}
       <section className="bf-lendas" id="lendas" aria-labelledby="bf-lendas-title">
         <div className="bf-wrap">
@@ -280,8 +282,6 @@ const BrilhanteFolclore = () => {
         </div>
       </section>
 
-      <VideoGallery />
-
       {/* ---------- Acessibilidade ---------- */}
       <section className="bf-sand" aria-labelledby="bf-access">
         <div className="bf-wrap bf-access">
@@ -325,7 +325,7 @@ const BrilhanteFolclore = () => {
               <Img name="plank-yellow" w="480" h="170" className="bf-soon-bg" />
               <span>Baixar os planos</span>
             </a>
-            <p className="bf-fine" id="bf-plans-info">
+            <p className="bf-fine bf-plans-info" id="bf-plans-info">
               {PLANS.info}
             </p>
           </div>
