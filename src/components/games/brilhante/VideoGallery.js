@@ -1,16 +1,18 @@
 import React, { useEffect, useRef, useState } from "react";
 
-// Vídeos no Google Drive (arquivos com link aberto). Os cards têm todos o
-// mesmo tamanho, com capa 16:9 gerada a partir do próprio vídeo; o player do
-// Drive só é carregado no pop-up, no formato de cada vídeo.
+// Vídeos do jogo. Os cards têm todos o mesmo tamanho, com capa 16:9 gerada a
+// partir do próprio vídeo; o player só é carregado no pop-up, no formato de
+// cada vídeo. `src` = arquivo hospedado no site (player do navegador);
+// `id` = arquivo no Google Drive com link aberto (player do Drive).
 const A = "/assets/brilhante";
 
 const videos = [
   {
-    id: "1rdBZtViPRyNyNcnuG1UNKUaYAfBmmxmv",
+    key: "apresentacao",
+    src: `${A}/apresentacao-brilhante-folclore.mp4`,
     title: "Apresentação do jogo",
     text: "As lendas, as fases e o jogo na sala de aula.",
-    duration: "3:48",
+    duration: "3:10",
     poster: `${A}/video-apresentacao.webp`,
     vertical: false,
   },
@@ -70,7 +72,7 @@ const VideoGallery = () => {
         </h2>
         <ul className="bf-video-list">
           {videos.map((v) => (
-            <li key={v.id} className="bf-video bf-paper">
+            <li key={v.key || v.id} className="bf-video bf-paper">
               <button
                 type="button"
                 className="bf-video-open"
@@ -117,12 +119,23 @@ const VideoGallery = () => {
             >
               ×
             </button>
-            <iframe
-              src={`https://drive.google.com/file/d/${open.id}/preview`}
-              title={`Vídeo: ${open.title}`}
-              allow="autoplay; fullscreen"
-              allowFullScreen
-            />
+            {open.src ? (
+              <video
+                src={open.src}
+                poster={open.poster}
+                controls
+                autoPlay
+                playsInline
+                preload="metadata"
+              />
+            ) : (
+              <iframe
+                src={`https://drive.google.com/file/d/${open.id}/preview`}
+                title={`Vídeo: ${open.title}`}
+                allow="autoplay; fullscreen"
+                allowFullScreen
+              />
+            )}
           </div>
         )}
       </dialog>
