@@ -32,6 +32,15 @@ const videos = [
     poster: `${A}/video-berrador.webp`,
     vertical: true,
   },
+  {
+    key: "trocas",
+    src: `${A}/trocas-visuais-brilhante-folclore.mp4`,
+    title: "Trocas visuais",
+    text: "Antes e depois do Boitatá, do Berrador e do Papa-figo.",
+    duration: "1:12",
+    poster: `${A}/video-trocas.webp`,
+    vertical: true,
+  },
 ];
 
 const VideoGallery = () => {
