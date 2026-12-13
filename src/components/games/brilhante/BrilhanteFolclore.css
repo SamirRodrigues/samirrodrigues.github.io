@@ -776,7 +776,9 @@
   }
 }
 
-/* pop-up do vídeo */
+/* pop-up do vídeo: barra (legenda, texto maior, fechar) + vídeo e, se a
+   legenda estiver ligada, o painel ao lado. O conjunto cabe na tela: só a
+   lista do painel rola, e a frase atual fica fixa no topo do painel. */
 .bf-video-dialog {
   padding: 0;
   border: 0;
@@ -784,23 +786,77 @@
   max-width: none;
   max-height: none;
   overflow: visible;
+  color: var(--bf-text);
+  --bf-h: calc(92vh - 72px);
+}
+@supports (height: 1dvh) {
+  .bf-video-dialog {
+    --bf-h: calc(92dvh - 72px);
+  }
 }
 .bf-video-dialog::backdrop {
   background: rgba(20, 8, 2, 0.85);
 }
+.bf-vbox {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.bf-vbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.bf-vbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 3px solid var(--bf-ink);
+  border-radius: 999px;
+  background: var(--bf-cream);
+  color: var(--bf-ink);
+  font: 800 1rem/1 var(--bf-body);
+  cursor: pointer;
+}
+.bf-vbtn[aria-pressed="true"] {
+  background: var(--bf-yellow);
+}
+.bf-vbtn-cc {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 22px;
+  border: 2.5px solid currentColor;
+  border-radius: 5px;
+  font-size: 0.75rem;
+}
+.bf-vbtn:focus-visible,
+.bf-cap-list button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.bf-vstage {
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+  justify-content: center;
+}
 .bf-video-player {
   position: relative;
+  flex: none;
   aspect-ratio: 16 / 9;
-  width: min(92vw, calc(82vh * 16 / 9));
+  width: min(92vw, calc(var(--bf-h) * 16 / 9));
   background: #000;
   border: 4px solid var(--bf-cream);
   border-radius: 12px;
 }
-.bf-video-player-v {
+.bf-vbox-v .bf-video-player {
   aspect-ratio: 9 / 16;
-  width: min(92vw, calc(82vh * 9 / 16));
+  width: min(92vw, calc(var(--bf-h) * 9 / 16));
 }
-.bf-video-player iframe,
 .bf-video-player video {
   position: absolute;
   inset: 0;
@@ -811,10 +867,7 @@
   background: #000;
 }
 .bf-video-close {
-  position: absolute;
-  top: -22px;
-  right: -22px;
-  z-index: 1;
+  margin-left: auto;
   width: 48px;
   height: 48px;
   border-radius: 50%;
@@ -831,9 +884,165 @@
   outline: 3px solid #fff;
   outline-offset: 3px;
 }
+
+/* painel da legenda */
+.bf-cap {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--bf-cream);
+  border: 4px solid var(--bf-ink);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.bf-cap-head {
+  padding: 10px 16px;
+  background: var(--bf-sand);
+  border-bottom: 3px solid var(--bf-ink);
+}
+.bf-cap-head h3 {
+  margin: 0;
+  font: 400 1.5rem/1.1 var(--bf-display);
+  color: var(--bf-ink);
+}
+.bf-cap-head p {
+  margin: 2px 0 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #6b3d1c;
+}
+.bf-cap-now {
+  flex: none;
+  margin: 0;
+  padding: 12px 16px;
+  background: var(--bf-yellow);
+  border-bottom: 3px solid var(--bf-ink);
+  color: var(--bf-ink);
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.bf-cap-now span {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 800;
+  margin-bottom: 2px;
+}
+.bf-cap-list {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+}
+.bf-cap-list button {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--bf-text);
+  font: 400 1rem/1.4 var(--bf-body);
+  text-align: left;
+  cursor: pointer;
+}
+.bf-cap-list button:hover {
+  background: #f3dcbc;
+}
+.bf-cap-list time {
+  font-weight: 800;
+  color: #6b3d1c;
+  font-variant-numeric: tabular-nums;
+}
+.bf-cap-list .is-past button {
+  color: #6b3d1c;
+}
+.bf-cap-list .is-on button {
+  background: #f3dcbc;
+  box-shadow: inset 4px 0 0 var(--bf-yellow);
+  color: var(--bf-ink);
+  font-weight: 800;
+}
+.bf-vbox-big .bf-cap-now {
+  font-size: 1.45rem;
+}
+.bf-vbox-big .bf-cap-list button {
+  font-size: 1.2rem;
+}
+
+/* tela larga: painel ao lado, da altura do vídeo (contain: size faz o
+   painel não crescer com o texto; quem rola é a lista) */
+@media (min-width: 900px) {
+  .bf-vbox-cc .bf-video-player {
+    width: min(calc(92vw - 396px), calc(var(--bf-h) * 16 / 9));
+  }
+  .bf-vbox-cc.bf-vbox-v .bf-video-player {
+    width: min(calc(92vw - 396px), calc(var(--bf-h) * 9 / 16));
+  }
+  .bf-cap {
+    flex: none;
+    width: 380px;
+    contain: size;
+  }
+}
+
+/* tela estreita: vídeo em cima, painel embaixo ocupando o resto da tela */
+@media (max-width: 899px) {
+  .bf-vbox-cc {
+    width: 92vw;
+    height: calc(92vh - 8px);
+  }
+  @supports (height: 1dvh) {
+    .bf-vbox-cc {
+      height: calc(92dvh - 8px);
+    }
+  }
+  .bf-vbox-cc .bf-vstage {
+    flex: 1;
+    min-height: 0;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .bf-vbox-cc .bf-video-player {
+    width: min(100%, calc(46vh * 16 / 9));
+    align-self: center;
+  }
+  .bf-vbox-cc.bf-vbox-v .bf-video-player {
+    width: calc(44vh * 9 / 16);
+  }
+  @supports (height: 1dvh) {
+    .bf-vbox-cc .bf-video-player {
+      width: min(100%, calc(46dvh * 16 / 9));
+    }
+    .bf-vbox-cc.bf-vbox-v .bf-video-player {
+      width: calc(44dvh * 9 / 16);
+    }
+  }
+  .bf-vbox-cc .bf-cap {
+    flex: 1;
+  }
+  .bf-cap-head {
+    padding: 6px 12px;
+  }
+  .bf-cap-head h3 {
+    font-size: 1.25rem;
+  }
+  .bf-cap-now {
+    font-size: 1.05rem;
+    padding: 10px 12px;
+  }
+}
 @media (max-width: 600px) {
-  .bf-video-close {
-    top: -56px;
-    right: 0;
+  .bf-vbtn-long,
+  .bf-vbtn-icon {
+    display: none;
+  }
+  .bf-vbtn {
+    padding: 0 12px;
   }
 }
