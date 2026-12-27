@@ -49,7 +49,7 @@ const cities = [
     dish: "Carne de sol",
     law: "2020",
     text: "Salgue a carne, ponha no varal e planeje a espera. Depois vêm a cebola, a macaxeira e a nata.",
-    size: [326, 159],
+    size: [400, 195],
   },
   {
     id: "tangara",
@@ -57,7 +57,7 @@ const cities = [
     dish: "Pastel de Tangará",
     law: "2020",
     text: "Queijo, carne, nata ou frango: combine os recheios que cada cliente pediu e frite na hora certa.",
-    size: [326, 182],
+    size: [400, 237],
   },
   {
     id: "redinha",
@@ -65,7 +65,7 @@ const cities = [
     dish: "Ginga com tapioca",
     law: "2019",
     text: "Peixinho no sal e no espeto, tapioca na chapa, com a Ponte Newton Navarro ao fundo.",
-    size: [414, 281],
+    size: [400, 282],
   },
   {
     id: "extremoz",
@@ -73,7 +73,7 @@ const cities = [
     dish: "Grude",
     law: "2021",
     text: "Goma e coco assados na folha de bananeira, em fornadas. Tem quem peça com café.",
-    size: [326, 160],
+    size: [400, 224],
   },
   {
     id: "cearamirim",
@@ -81,7 +81,7 @@ const cities = [
     dish: "Caldo de cana",
     law: "2020",
     text: "Passe a cana na moenda e encha a jarra na medida. Com limão, com gelo ou com pão doce.",
-    size: [326, 213],
+    size: [400, 291],
   },
 ];
 
