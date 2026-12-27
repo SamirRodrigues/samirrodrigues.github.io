@@ -2,6 +2,7 @@
 // Arte e textos vêm do design system, do estudo de arte e das fases das cidades
 // (dezembro de 2026). Para trocar o logo, basta substituir logo.webp.
 import React, { useState } from "react";
+import InterestForm from "./InterestForm";
 import ExternalMark from "../../body/ExternalMark";
 import "./IngredientePerdido.css";
 
@@ -177,10 +178,10 @@ const IngredientePerdido = () => (
             fome. Jogo de cozinha para celular, gratuito, da Baladeira Studio.
           </p>
           <div className="ip-actions">
-            <a className="ip-btn" href="#como-se-joga">
-              Como se joga
+            <a className="ip-btn" href="#lista-de-interesse">
+              Avise-me quando sair
             </a>
-            <span className="ip-soon">Em desenvolvimento para Android</span>
+            <span className="ip-soon">Em breve para Android</span>
           </div>
         </div>
       </div>
@@ -313,10 +314,6 @@ const IngredientePerdido = () => (
             aparelho para o próximo estudante, e o livro de receitas conta a
             história de cada prato.
           </p>
-          <p>
-            O jogo vai às escolas públicas com a III Mostra Itinerante de Jogos,
-            em Natal, Parnamirim, Ceará-Mirim e Poço Branco.
-          </p>
           <a
             className="ip-btn"
             href="https://instagram.com/baladeirastudio"
@@ -327,6 +324,26 @@ const IngredientePerdido = () => (
             <ExternalMark />
           </a>
         </div>
+      </div>
+    </section>
+
+    {/* ---------- Lista de interesse ---------- */}
+    <section className="ip-night" id="lista-de-interesse" aria-labelledby="ip-list">
+      <div className="ip-wrap ip-list">
+        <div>
+          <h2 id="ip-list" className="ip-heading">
+            O jogo fica pronto em breve
+          </h2>
+          <p>
+            Entre na lista de interesse e avisamos por e-mail quando ele puder
+            ser baixado.
+          </p>
+          <p>
+            É de escola, da imprensa ou quer falar com a equipe? Conte na
+            mensagem.
+          </p>
+        </div>
+        <InterestForm />
       </div>
     </section>
   </div>
