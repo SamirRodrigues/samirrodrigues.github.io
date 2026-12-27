@@ -9,26 +9,26 @@ const A = "/assets/ingrediente-perdido";
 
 const story = [
   {
-    img: "leo",
-    w: 526,
-    h: 811,
-    alt: "Léo, de chapéu de cozinheiro e lente azul no olho, segura o livro e um batedor mecânico",
+    img: "aposentado-cinza",
+    w: 400,
+    h: 550,
+    alt: "Senhor de chapéu de palha e bigode, todo cinza e abatido",
     text: "Em 2087, todo mundo come Cápsulas de Sustento. Ninguém lembra mais o gosto da comida.",
     tone: "cold",
   },
   {
     img: "ernestina-sepia",
-    w: 412,
-    h: 662,
-    alt: "Retrato em sépia da bisavó Ernestina, de coque e gola rendada",
+    w: 434,
+    h: 800,
+    alt: "Retrato em sépia da bisavó Ernestina, de coque e gola rendada, com uma colher de pau",
     text: "Léo encontra o livro de receitas da bisavó Ernestina. Várias páginas estão apagadas.",
     tone: "sepia",
   },
   {
     img: "ernestina",
-    w: 412,
-    h: 662,
-    alt: "Ernestina em cores, sorrindo",
+    w: 903,
+    h: 640,
+    alt: "Ernestina e Léo em cores, sorrindo lado a lado: ela com a colher de pau, ele com o batedor mecânico",
     text: "Cada prato que ele cozinha traz uma página de volta, e Ernestina ajuda no caminho.",
     tone: "warm",
   },
@@ -257,9 +257,9 @@ const IngredientePerdido = () => (
         <figure className="ip-phone">
           <Img
             name="tela"
-            width="780"
-            height="1690"
-            alt="Tela do jogo na Redinha: clientes na fila, os pedidos, os pratos, as frigideiras no fogo e a bandeja com ginga e tapioca"
+            width="624"
+            height="1350"
+            alt="Tela do jogo na Redinha: a fila de clientes, os pedidos, os pratos, as frigideiras no fogo e a bandeja com ginga, sal, espeto e tapioca"
           />
           <figcaption>Tela em desenvolvimento</figcaption>
         </figure>
@@ -303,7 +303,7 @@ const IngredientePerdido = () => (
     {/* ---------- Escola ---------- */}
     <section className="ip-paper" aria-labelledby="ip-school">
       <div className="ip-wrap ip-school">
-        <Img name="leo-contente" width="410" height="590" className="ip-school-leo" />
+        <Img name="leo" width="600" height="860" className="ip-school-leo" />
         <div>
           <h2 id="ip-school" className="ip-heading">
             Na sala de aula

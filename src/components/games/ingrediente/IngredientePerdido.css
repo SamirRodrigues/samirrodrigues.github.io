@@ -206,6 +206,13 @@
   width: 230px;
   margin: 0 auto;
 }
+.ip-frame-warm .ip-frame-pic img {
+  width: auto;
+  height: 100%;
+  max-width: none;
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
 .ip-frame-cold .ip-frame-pic {
   background: #9fb3c0;
 }
@@ -369,6 +376,7 @@
   margin: 0;
 }
 .ip-phone img {
+  border: 8px solid #17100c;
   border-radius: 40px;
 }
 .ip-phone figcaption {
