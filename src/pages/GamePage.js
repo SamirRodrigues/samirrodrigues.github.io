@@ -9,6 +9,7 @@ import FeatureSection from "../components/games/FeatureSection";
 import DownloadSection from "../components/games/DownloadSection";
 import BrilhanteFolclore from "../components/games/brilhante/BrilhanteFolclore";
 import LinhasDoSerido from "../components/games/linhas/LinhasDoSerido";
+import IngredientePerdido from "../components/games/ingrediente/IngredientePerdido";
 import ReguaPnab from "../components/games/ReguaPnab";
 import { getGame } from "../data/games";
 import "./GamerPage.css";
@@ -35,10 +36,20 @@ const GAME_PAGES = {
       <ReguaPnab />
     </>
   ),
+  "o-ingrediente-perdido": () => (
+    <>
+      <IngredientePerdido />
+      <ReguaPnab />
+    </>
+  ),
 };
 
 // Games with their own artwork use a header tuned for it.
-const HEADER_TONE = { "brilhante-folclore": "wood", "linhas-do-serido": "linen" };
+const HEADER_TONE = {
+  "brilhante-folclore": "wood",
+  "linhas-do-serido": "linen",
+  "o-ingrediente-perdido": "wood",
+};
 
 const GamePage = () => {
   const { slug } = useParams();

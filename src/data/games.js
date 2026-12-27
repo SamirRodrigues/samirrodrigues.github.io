@@ -41,6 +41,18 @@ export const games = [
     banner: "/assets/linhas-do-serido/bastidor.webp",
     stores: {}, // no public download yet
   },
+  {
+    slug: "o-ingrediente-perdido",
+    name: "O Ingrediente Perdido",
+    summary:
+      "Em 2087 a comida virou cápsula. Com o livro da bisavó, Léo cozinha em cinco cidades do Rio Grande do Norte e devolve a cor a quem esqueceu o sabor.",
+    status: "Em breve",
+    platforms: ["Android"],
+    topics: ["Culinária", "Cultura alimentar potiguar"],
+    poster: "/assets/ingrediente-perdido-poster.jpg", // 7:8 portrait
+    banner: "/assets/ingrediente-perdido/cidade-redinha.webp",
+    stores: {}, // no public download yet
+  },
 ];
 
 export const getGame = (slug) => games.find((g) => g.slug === slug);

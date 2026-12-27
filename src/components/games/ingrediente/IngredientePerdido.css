@@ -1,0 +1,612 @@
+/* O Ingrediente Perdido: cores, letra e materiais do design system do jogo.
+   Tábua (tocar), papel (ler), lente noite + neon (medir), cinza (sem memória).
+   Não troca com o tema claro/escuro do site: é o mundo do jogo. */
+.ip {
+  --ip-line: #3b2110;
+  --ip-urucum: #a93a10;
+  --ip-awning: #e8501f;
+  --ip-manga: #ffc845;
+  --ip-goma: #fff3dc;
+  --ip-night: #12324a;
+  --ip-neon: #6fe3f5;
+  --ip-coentro: #14532d;
+  --ip-title: "Paytone One", "Nunito", system-ui, sans-serif;
+  --ip-body: "Atkinson Hyperlegible", "Nunito", system-ui, sans-serif;
+
+  font-family: var(--ip-body);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  color: var(--ip-line);
+  background: var(--ip-goma);
+  text-align: left;
+  overflow-x: clip;
+}
+.ip *,
+.ip *::before,
+.ip *::after {
+  box-sizing: border-box;
+}
+:where(.ip) img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+.ip h1,
+.ip h2,
+.ip h3 {
+  margin: 0;
+  font-family: var(--ip-title);
+  font-weight: 400;
+}
+.ip p {
+  margin: 0 0 1em;
+}
+.ip ul,
+.ip ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ip :focus-visible {
+  outline: 4px solid var(--ip-line);
+  outline-offset: 4px;
+}
+.ip-night :focus-visible {
+  outline-color: var(--ip-neon);
+}
+.ip-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: max(18px, env(safe-area-inset-left, 0px));
+  padding-right: max(18px, env(safe-area-inset-right, 0px));
+}
+.ip .ip-heading {
+  font-size: clamp(2rem, 4.6vw, 3.1rem);
+  line-height: 1.1;
+  text-align: left;
+  text-wrap: balance;
+  margin-bottom: 0.5em;
+}
+.ip-intro {
+  max-width: 58ch;
+  font-size: 1.2rem;
+}
+
+/* tábua: todo botão */
+.ip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  min-height: 60px;
+  padding: 0.5em 1.4em;
+  border: 3px solid var(--ip-line);
+  border-radius: 18px;
+  background: var(--ip-urucum);
+  box-shadow: inset 0 0 0 2px var(--ip-manga), 0 6px 0 var(--ip-line);
+  color: #fff;
+  font-family: var(--ip-title);
+  font-size: 1.25rem;
+  text-decoration: none;
+  transition: transform 0.12s ease;
+}
+.ip-btn:hover {
+  color: #fff;
+  background: #94310b;
+}
+.ip-btn:active {
+  transform: translateY(4px);
+}
+
+/* ---------- abertura ---------- */
+.ip-hero {
+  position: relative;
+  padding: 84px 0 72px;
+  background: var(--ip-line);
+  border-bottom: 14px solid var(--ip-urucum);
+  isolation: isolate;
+}
+.ip-hero::before {
+  content: "";
+  position: absolute;
+  inset: 84px 0 0;
+  z-index: -1;
+  background: #62a8c4 var(--ip-hero-bg) center 62% / cover;
+}
+/* toldo: listras com a barra em gomos */
+.ip-awning {
+  position: absolute;
+  top: 84px;
+  left: 0;
+  right: 0;
+  height: 46px;
+  background: repeating-linear-gradient(90deg, var(--ip-awning) 0 56px, var(--ip-goma) 56px 112px);
+  -webkit-mask:
+    linear-gradient(#000 0 0) 0 0 / 100% 20px no-repeat,
+    radial-gradient(28px 26px at 50% 20px, #000 98%, transparent) 0 0 / 56px 46px repeat-x;
+  mask:
+    linear-gradient(#000 0 0) 0 0 / 100% 20px no-repeat,
+    radial-gradient(28px 26px at 50% 20px, #000 98%, transparent) 0 0 / 56px 46px repeat-x;
+}
+.ip-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  padding-top: 72px;
+}
+.ip-logo img {
+  width: min(440px, 100%);
+  margin: 0 auto;
+}
+
+/* papel: tudo o que se lê */
+.ip-board {
+  background: var(--ip-goma);
+  border: 4px solid var(--ip-line);
+  border-radius: 22px;
+  box-shadow: 0 8px 0 var(--ip-line);
+  padding: 32px 32px 34px;
+}
+.ip-lead {
+  font-family: var(--ip-title);
+  font-size: clamp(1.5rem, 2.7vw, 2rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.ip-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 22px;
+  margin-top: 24px;
+}
+.ip-soon {
+  font-weight: 700;
+}
+
+/* ---------- fundos ---------- */
+.ip-stripes,
+.ip-paper,
+.ip-night {
+  padding: 88px 0;
+}
+.ip-stripes {
+  background: repeating-linear-gradient(90deg, #fff8e8 0 48px, #fbe6b0 48px 96px);
+}
+.ip-paper {
+  background: var(--ip-goma);
+}
+.ip-night {
+  background: var(--ip-night);
+  color: #fff;
+}
+
+/* ---------- história ---------- */
+.ip-story {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+.ip-frame {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 4px solid var(--ip-line);
+  border-radius: 22px;
+  overflow: hidden;
+}
+.ip-frame-pic {
+  height: 300px;
+  padding-top: 22px;
+  overflow: hidden;
+  border-bottom: 4px solid var(--ip-line);
+}
+.ip-frame-pic img {
+  width: 230px;
+  margin: 0 auto;
+}
+.ip-frame-warm .ip-frame-pic img {
+  width: auto;
+  height: 100%;
+  max-width: none;
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+.ip-frame-cold .ip-frame-pic {
+  background: #9fb3c0;
+}
+.ip-frame-sepia .ip-frame-pic {
+  background: #f3e2c2;
+}
+.ip-frame-warm .ip-frame-pic {
+  background: var(--ip-manga);
+}
+.ip-frame p {
+  margin: 0;
+  padding: 20px 22px 24px;
+  font-size: 1.2rem;
+}
+
+/* ---------- fila ---------- */
+.ip .ip-queue {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px;
+  margin-top: 36px;
+}
+.ip-queue li {
+  text-align: center;
+}
+.ip-person {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: #c9ced4;
+  border: 4px solid var(--ip-line);
+  border-radius: 22px;
+  overflow: hidden;
+  cursor: pointer;
+  color: var(--ip-line);
+  font: inherit;
+  box-shadow: 0 0 0 2px var(--ip-neon);
+  transition: background-color 0.6s ease;
+}
+.ip-person.is-awake {
+  background: #ffd98a;
+}
+.ip-person-pic {
+  position: relative;
+  display: block;
+  padding: 10px 6px 0;
+}
+.ip-person-pic img {
+  width: 100%;
+  transition: opacity 0.6s ease;
+}
+.ip-person-pic .ip-person-color {
+  position: absolute;
+  left: 6px;
+  top: 10px;
+  width: calc(100% - 12px);
+  opacity: 0;
+}
+.is-awake .ip-person-pic img {
+  opacity: 0;
+}
+.is-awake .ip-person-pic .ip-person-color {
+  opacity: 1;
+}
+.ip-person-tag {
+  display: block;
+  padding: 9px 4px;
+  background: var(--ip-goma);
+  border-top: 4px solid var(--ip-line);
+  font-family: var(--ip-title);
+  font-size: 1.15rem;
+}
+.is-awake .ip-person-tag {
+  background: var(--ip-coentro);
+  color: #fff;
+}
+.ip .ip-queue h3 {
+  margin-top: 16px;
+  font-size: 1.25rem;
+  color: var(--ip-manga);
+}
+.ip .ip-queue p {
+  margin: 2px 0 0;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+.ip .ip-queue-status {
+  margin: 32px 0 0;
+  font-family: var(--ip-title);
+  font-size: 1.35rem;
+  color: var(--ip-neon);
+}
+
+/* ---------- cidades ---------- */
+.ip .ip-cities {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 26px;
+  margin-top: 36px;
+}
+.ip-city {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 4px solid var(--ip-line);
+  border-radius: 22px;
+  overflow: hidden;
+}
+.ip-city:nth-child(-n + 2) {
+  grid-column: span 3;
+}
+.ip-city-view {
+  display: flex;
+  align-items: flex-end;
+  height: 270px;
+  padding: 0 0 14px 16px;
+  background-size: cover;
+  background-position: 60% 45%;
+  border-bottom: 4px solid var(--ip-line);
+}
+.ip-city-view img {
+  width: 132px;
+}
+.ip-city-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 22px 22px;
+}
+.ip .ip-city-name {
+  margin: 0;
+  font-weight: 700;
+  color: var(--ip-urucum);
+}
+.ip .ip-city h3 {
+  font-size: 1.6rem;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+/* carimbo do livro de receitas */
+.ip .ip-stamp {
+  align-self: flex-start;
+  margin: auto 0 0;
+  padding: 3px 12px;
+  border: 3px solid #b3261e;
+  border-radius: 10px;
+  color: #b3261e;
+  font-weight: 700;
+  transform: rotate(-2deg);
+}
+
+/* ---------- como se joga ---------- */
+.ip-how {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 64px;
+  align-items: center;
+}
+.ip-phone {
+  margin: 0;
+}
+.ip-phone img {
+  border: 8px solid #17100c;
+  border-radius: 40px;
+}
+.ip-phone figcaption {
+  margin-top: 14px;
+  text-align: center;
+  font-weight: 700;
+}
+.ip-steps {
+  counter-reset: passo;
+  display: grid;
+  gap: 18px;
+}
+.ip-steps li {
+  counter-increment: passo;
+  position: relative;
+  padding: 18px 22px 18px 88px;
+  background: var(--ip-goma);
+  border: 4px solid var(--ip-line);
+  border-radius: 18px;
+}
+.ip-steps li::before {
+  content: counter(passo);
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border: 3px solid var(--ip-line);
+  border-radius: 50%;
+  background: var(--ip-manga);
+  font-family: var(--ip-title);
+  font-size: 1.5rem;
+}
+.ip-steps h3 {
+  font-size: 1.35rem;
+}
+.ip .ip-steps p {
+  margin: 2px 0 0;
+}
+
+/* ---------- acessibilidade: lente, com fio neon ---------- */
+.ip .ip-access {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 32px;
+}
+.ip-access li {
+  padding: 20px 22px;
+  background: #0c2437;
+  border: 2px solid var(--ip-neon);
+  border-radius: 18px;
+}
+.ip-access h3 {
+  font-size: 1.3rem;
+  color: var(--ip-neon);
+}
+.ip .ip-access p {
+  margin: 4px 0 0;
+}
+
+/* ---------- escola ---------- */
+.ip-school {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 56px;
+  align-items: center;
+}
+.ip-school p {
+  max-width: 60ch;
+  font-size: 1.2rem;
+}
+.ip-school .ip-btn {
+  margin-top: 10px;
+}
+
+/* ---------- lista de interesse ---------- */
+.ip-list {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 56px;
+  align-items: start;
+}
+.ip-list > div p {
+  max-width: 44ch;
+  font-size: 1.2rem;
+}
+.ip-form {
+  display: flex;
+  flex-direction: column;
+  padding: 30px 32px 24px;
+  background: var(--ip-goma);
+  border: 4px solid var(--ip-line);
+  border-radius: 22px;
+  color: var(--ip-line);
+}
+.ip-form label {
+  margin-bottom: 6px;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.ip-form input,
+.ip-form textarea {
+  width: 100%;
+  min-height: 56px;
+  margin-bottom: 18px;
+  padding: 12px 16px;
+  border: 3px solid var(--ip-line);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ip-line);
+  font: inherit;
+  font-size: 1.1rem;
+}
+.ip-form input:focus-visible,
+.ip-form textarea:focus-visible {
+  outline: 4px solid var(--ip-urucum);
+  outline-offset: 2px;
+}
+.ip-form .ip-form-note {
+  margin: 0 0 20px;
+  font-size: 1rem;
+}
+.ip-form-note a {
+  color: #8a2f0c;
+  overflow-wrap: anywhere;
+}
+.ip-form .ip-form-status {
+  min-height: 1.6em;
+  margin: 18px 0 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* ---------- telas menores ---------- */
+@media (max-width: 900px) {
+  .ip-hero-grid,
+  .ip-how,
+  .ip-school,
+  .ip-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .ip-logo img {
+    width: min(330px, 86%);
+  }
+  .ip-phone {
+    max-width: 300px;
+    margin: 0 auto;
+  }
+  .ip-how > div {
+    order: -1;
+  }
+  .ip-story,
+  .ip .ip-access {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ip-frame:last-child {
+    grid-column: 1 / -1;
+  }
+  .ip .ip-queue {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .ip-city,
+  .ip-city:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+  .ip-city:last-child {
+    grid-column: 1 / -1;
+  }
+  .ip-school-leo {
+    width: 170px;
+  }
+}
+@media (max-width: 560px) {
+  .ip-hero {
+    padding-bottom: 48px;
+  }
+  .ip-board {
+    padding: 24px 20px 28px;
+  }
+  .ip-stripes,
+  .ip-paper,
+  .ip-night {
+    padding: 60px 0;
+  }
+  .ip-story,
+  .ip .ip-access {
+    grid-template-columns: 1fr;
+  }
+  .ip .ip-queue {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ip-queue li:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 9px);
+  }
+  .ip-btn {
+    padding: 0.5em 1em;
+    font-size: 1.1rem;
+  }
+  .ip-city,
+  .ip-city:nth-child(-n + 2) {
+    grid-column: 1 / -1;
+  }
+  .ip-city-view {
+    height: 230px;
+  }
+  .ip-steps li {
+    padding: 16px 16px 16px 74px;
+  }
+  .ip-steps li::before {
+    left: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ip *,
+  .ip *::before {
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .ip-btn,
+  .ip-person {
+    border-color: ButtonText;
+  }
+  .ip-person[aria-pressed="true"] {
+    border-color: Highlight;
+  }
+}
