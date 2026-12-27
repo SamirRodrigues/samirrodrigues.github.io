@@ -45,12 +45,12 @@ export const games = [
     slug: "o-ingrediente-perdido",
     name: "O Ingrediente Perdido",
     summary:
-      "Em 2087 a comida virou cápsula. Com o caderno da bisavó, Léo cozinha os pratos do Rio Grande do Norte e devolve o sabor a quem esqueceu.",
+      "Em 2087 a comida virou cápsula. Com o livro da bisavó, Léo cozinha em cinco cidades do Rio Grande do Norte e devolve a cor a quem esqueceu o sabor.",
     status: "Em desenvolvimento",
     platforms: ["Android"],
     topics: ["Culinária", "Cultura alimentar potiguar"],
     poster: "/assets/ingrediente-perdido-poster.jpg", // 7:8 portrait
-    banner: "/assets/ingrediente-perdido/cozinha.webp",
+    banner: "/assets/ingrediente-perdido/cidade-redinha.webp",
     stores: {}, // no public download yet
   },
 ];

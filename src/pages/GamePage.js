@@ -36,7 +36,12 @@ const GAME_PAGES = {
       <ReguaPnab />
     </>
   ),
-  "o-ingrediente-perdido": () => <IngredientePerdido />,
+  "o-ingrediente-perdido": () => (
+    <>
+      <IngredientePerdido />
+      <ReguaPnab />
+    </>
+  ),
 };
 
 // Games with their own artwork use a header tuned for it.
